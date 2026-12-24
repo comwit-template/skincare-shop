@@ -33,7 +33,7 @@
   --radius: 4px;
   --card-radius: 4px;
   --sheet-radius: 20px;
-  --glass-dense-opacity: 0.96; /* 창과 시트는 글자가 읽히게 거의 불투명하게 */
+  --glass-dense-opacity: 1; /* 창과 시트는 글자가 읽히게 불투명하게 */
   --latin: "M PLUS Rounded 1c", var(--font-sans);
 }
 
