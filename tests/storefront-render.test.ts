@@ -8,15 +8,20 @@ const state = vi.hoisted(() => ({
     banners: [],
     collections: [],
     categories: [],
+    concerns: [],
+    textures: [],
+    routine: [],
   } as StorefrontView,
 }));
 vi.mock("@/services/app/state/catalog", () => ({
   useCatalog: (select: (state: unknown) => unknown) =>
     select({ home: { suspend: () => ({ data: state.home }) } }),
 }));
+import { emptyStorefront } from "@/lib/storefront";
 import { HomeContent } from "@/services/app/page/home/content";
 it("puts administrator banners before the real shopping content and omits the banner container when absent", () => {
   state.home = {
+    ...emptyStorefront(),
     name: "Shop",
     banners: [
       {

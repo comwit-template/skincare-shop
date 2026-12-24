@@ -20,6 +20,8 @@ export const storefrontSchema = z.object({
     .array(
       z.object({
         image: imageSchema,
+        /** 휴대폰에서 보여 줄 세로 사진(3:4). 비우면 가로 사진을 쓴다. */
+        mobileImage: imageSchema.optional(),
         alt: z.string().trim().min(1).max(160),
         href: storefrontHref,
         enabled: z.boolean(),
@@ -46,6 +48,36 @@ export const storefrontSchema = z.object({
     )
     .max(24)
     .default([]),
+  /** 피부 고민. 상품의 고민과 이름으로 잇는다. */
+  concerns: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(20),
+        text: z.string().trim().max(80).default(""),
+      }),
+    )
+    .max(8)
+    .default([]),
+  /** 제형 이름과 가까이서 찍은 사진. 상품의 제형과 이름으로 잇는다. */
+  textures: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(20),
+        image: imageSchema,
+      }),
+    )
+    .max(12)
+    .default([]),
+  /** 「내 순서 만들기」의 단계. 위에서부터 바르는 순서이고, `from` 단계를 골랐을 때부터 들어간다. */
+  routine: z
+    .array(
+      z.object({
+        categoryId: entityId,
+        from: z.number().int().min(3).max(5),
+      }),
+    )
+    .max(5)
+    .default([]),
 });
 export type StorefrontInput = z.infer<typeof storefrontSchema>;
 export type StorefrontView = {
@@ -57,8 +89,14 @@ export type StorefrontView = {
     products: ProductView[];
   }[];
   categories: CategoryView[];
+  concerns: StorefrontInput["concerns"];
+  textures: StorefrontInput["textures"];
+  routine: StorefrontInput["routine"];
 };
 export const emptyStorefront = (): StorefrontInput => ({
   banners: [],
   collections: [],
+  concerns: [],
+  textures: [],
+  routine: [],
 });

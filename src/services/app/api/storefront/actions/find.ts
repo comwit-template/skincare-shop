@@ -46,12 +46,18 @@ async function _find(): Promise<StorefrontView> {
         ).filter((product) => product !== null),
       })),
     );
+    const categories = (await catalogRepository.findCategories()).map(
+      presentCategory,
+    );
     return {
       name: config.SHOP_NAME,
       banners: content.banners.filter((banner) => banner.enabled),
       collections: collections.filter((section) => section.products.length > 0),
-      categories: (await catalogRepository.findCategories()).map(
-        presentCategory,
+      categories,
+      concerns: content.concerns,
+      textures: content.textures,
+      routine: content.routine.filter((step) =>
+        categories.some((category) => category.id === step.categoryId),
       ),
     };
   });

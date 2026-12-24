@@ -7,6 +7,7 @@ import { Textarea } from "@/lib/components/ui/textarea";
 import { TextField } from "@/lib/components/ui/text-field";
 import type { ProductDetail, ProductInput } from "@/lib/commerce";
 import { ImageField } from "@/services/admin/_components";
+import { useStorefront } from "@/services/admin/state/storefront";
 
 type Table = ProductDetail["table"];
 const tableToText = ({ columns, rows }: Table) =>
@@ -33,7 +34,7 @@ function swap<T>(items: T[], index: number, other: number) {
   return next;
 }
 
-/** 상세페이지 본문: 큰 사진과 글, 옵션별 사진, 상품 정보, 표, 안내. 비운 칸은 화면에 나오지 않는다. */
+/** 상세페이지 본문: 영어 이름, 고민과 제형, 큰 사진과 글, 성분, 쓰는 방법, 상품 정보, 표, 안내. 비운 칸은 화면에 나오지 않는다. */
 export function DetailEditor({
   draft,
   onChange,
@@ -42,6 +43,17 @@ export function DetailEditor({
   onChange(draft: ProductInput): void;
 }) {
   const { scenes, swatches, facts, table, notice } = draft.detail;
+  const { label, concerns, texture, ingredients, howto } = draft.detail;
+  // 고민과 제형의 이름은 연결 설정의 홈 진열에서 정한다.
+  const home = useStorefront((s) => s.data.load()).data;
+  const concernNames = [
+    ...new Set([...(home?.concerns ?? []).map((c) => c.name), ...concerns]),
+  ];
+  const textureNames = [
+    ...new Set(
+      [...(home?.textures ?? []).map((t) => t.name), texture].filter(Boolean),
+    ),
+  ];
   const [tableText, setTableText] = useState(() => tableToText(table));
   const update = (patch: Partial<ProductDetail>) =>
     onChange({ ...draft, detail: { ...draft.detail, ...patch } });
@@ -53,6 +65,56 @@ export function DetailEditor({
 
   return (
     <div className="space-y-8">
+      <TextField label="영어 이름" helperText="상품명 위에 가늘게 나옵니다.">
+        <Input
+          value={label}
+          maxLength={30}
+          placeholder="still water"
+          onChange={(event) => update({ label: event.target.value })}
+        />
+      </TextField>
+
+      <Group title="피부 고민과 제형">
+        {concernNames.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {concernNames.map((name) => (
+              <Choice
+                key={name}
+                pressed={concerns.includes(name)}
+                onClick={() =>
+                  update({
+                    concerns: concerns.includes(name)
+                      ? concerns.filter((item) => item !== name)
+                      : [...concerns, name].slice(0, 8),
+                  })
+                }
+              >
+                {name}
+              </Choice>
+            ))}
+          </div>
+        )}
+        {textureNames.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {textureNames.map((name) => (
+              <Choice
+                key={name}
+                pressed={texture === name}
+                onClick={() =>
+                  update({ texture: texture === name ? "" : name })
+                }
+              >
+                {name}
+              </Choice>
+            ))}
+          </div>
+        )}
+        <p className="text-body-sm text-muted-foreground">
+          목록에서 거르고 「내 순서 만들기」에 놓을 때 씁니다. 이름은 연결
+          설정의 홈 진열에서 고칩니다.
+        </p>
+      </Group>
+
       <Group title="큰 사진과 글">
         {scenes.map((scene, index) => (
           <div key={scene.image.url + index} className="flex gap-4">
@@ -130,6 +192,99 @@ export function DetailEditor({
         />
       </Group>
 
+      <Group title="주요 성분">
+        {ingredients.map((item, index) => (
+          <div key={index} className="grid grid-cols-[1fr_2fr_auto] gap-3">
+            <Input
+              aria-label={`성분 ${index + 1} 이름`}
+              placeholder="글리세린"
+              maxLength={40}
+              value={item.name}
+              onChange={(event) =>
+                update({
+                  ingredients: replace(ingredients, index, {
+                    name: event.target.value,
+                  }),
+                })
+              }
+              required
+            />
+            <Input
+              aria-label={`성분 ${index + 1} 설명`}
+              placeholder="어떤 성분인지 한 문장"
+              maxLength={120}
+              value={item.text}
+              onChange={(event) =>
+                update({
+                  ingredients: replace(ingredients, index, {
+                    text: event.target.value,
+                  }),
+                })
+              }
+            />
+            <IconButton
+              label={`성분 ${index + 1} 제거`}
+              onClick={() =>
+                update({ ingredients: without(ingredients, index) })
+              }
+            >
+              <Trash2 />
+            </IconButton>
+          </div>
+        ))}
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={ingredients.length >= 8}
+          onClick={() =>
+            update({ ingredients: [...ingredients, { name: "", text: "" }] })
+          }
+        >
+          성분 추가
+        </Button>
+        <p className="text-body-sm text-muted-foreground">
+          치료, 재생, 여드름 개선처럼 의약품으로 보일 수 있는 말은 적지 마세요.
+          전성분은 아래 상품 정보에 적습니다.
+        </p>
+      </Group>
+
+      <Group title="쓰는 방법">
+        {howto.map((text, index) => (
+          <div key={index} className="grid grid-cols-[1fr_auto] gap-3">
+            <Input
+              aria-label={`방법 ${index + 1}`}
+              placeholder="한 단계에 한 문장"
+              maxLength={160}
+              value={text}
+              onChange={(event) =>
+                update({
+                  howto: howto.map((item, i) =>
+                    i === index ? event.target.value : item,
+                  ),
+                })
+              }
+              required
+            />
+            <IconButton
+              label={`방법 ${index + 1} 제거`}
+              onClick={() => update({ howto: without(howto, index) })}
+            >
+              <Trash2 />
+            </IconButton>
+          </div>
+        ))}
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={howto.length >= 6}
+          onClick={() => update({ howto: [...howto, ""] })}
+        >
+          방법 추가
+        </Button>
+      </Group>
+
       <Group title="옵션별 색과 사진">
         {swatches.map((swatch, index) => (
           <div key={swatch.value} className="flex flex-wrap items-center gap-2">
@@ -160,8 +315,7 @@ export function DetailEditor({
                 onClick={() =>
                   update({
                     swatches: replace(swatches, index, {
-                      image:
-                        swatch.image === image.url ? undefined : image.url,
+                      image: swatch.image === image.url ? undefined : image.url,
                     }),
                   })
                 }
@@ -206,7 +360,7 @@ export function DetailEditor({
           <div key={index} className="grid grid-cols-[1fr_2fr_auto] gap-3">
             <Input
               aria-label={`정보 ${index + 1} 이름`}
-              placeholder="소재"
+              placeholder="전성분"
               maxLength={30}
               value={fact.name}
               onChange={(event) =>
@@ -218,7 +372,7 @@ export function DetailEditor({
             />
             <Input
               aria-label={`정보 ${index + 1} 내용`}
-              placeholder="면 100%"
+              placeholder="포장에 적힌 그대로"
               maxLength={200}
               value={fact.value}
               onChange={(event) =>
@@ -268,7 +422,9 @@ export function DetailEditor({
             value={tableText}
             onChange={(event) => {
               setTableText(event.target.value);
-              update({ table: { ...table, ...textToTable(event.target.value) } });
+              update({
+                table: { ...table, ...textToTable(event.target.value) },
+              });
             }}
           />
         </TextField>
@@ -291,6 +447,28 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
       <h3 className="text-title-md">{title}</h3>
       {children}
     </section>
+  );
+}
+
+function Choice({
+  pressed,
+  onClick,
+  children,
+}: {
+  pressed: boolean;
+  onClick(): void;
+  children: ReactNode;
+}) {
+  return (
+    <Button
+      type="button"
+      size="sm"
+      variant={pressed ? "default" : "outline"}
+      aria-pressed={pressed}
+      onClick={onClick}
+    >
+      {children}
+    </Button>
   );
 }
 

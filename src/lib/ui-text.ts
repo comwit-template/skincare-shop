@@ -210,6 +210,7 @@ export const storefrontText = {
     home: "홈",
     products: "상품 목록",
     "product-detail": "상품 상세",
+    routine: "내 순서 만들기",
     cart: "장바구니",
     checkout: "주문서",
     "checkout-result": "주문 결과",
@@ -219,6 +220,6 @@ export const storefrontText = {
     orders: "주문 내역",
     "order-detail": "주문 상세",
   },
-  empty: "표시할 상품이 없습니다.",
-  newArrivals: "새 상품",
+  empty: "맞는 상품이 없어요.",
+  newArrivals: "더 둘러보기",
 } as const;

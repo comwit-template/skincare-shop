@@ -40,24 +40,27 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
   message below (`src/lib/setup-prompt.ts`). Keep the three copies identical.
 - **Tell a new owner where they are.** When a conversation starts without a clear task,
   or after the first request is done, say once in two short sentences that the shop is
-  running on samples with no database or photo storage yet, and give this message to copy:
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
 
-  > 지금은 견본으로 열려 있는 쇼핑몰이야. 데이터베이스와 사진 저장소를 연결하고,
-  > 견본 상품과 상세페이지, 홈 배너와 진열을 관리자로 그대로 옮겨 줘.
-  > 관리자 계정과 가게 정보는 나한테 물어보고, 다 되면 실제 상점으로 바꿔서 배포해 줘.
+  > 이 사이트를 우리 브랜드에 맞게 바꿔 줘.
+  >
+  > 브랜드 이름:
+  > 파는 상품과 가격:
+  > 상품마다 용량과 전성분:
+  > 배송비와 출고일:
+  > 사업자 정보와 통신판매업 신고번호:
+  > 고객센터 연락처:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 상품을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 주문을 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SHOP_MODE=live`.
-- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to edit products in the
-  admin, start selling or take orders all mean the whole `open-shop` skill: connect both,
-  copy this sample with `pnpm seed:catalog`, prepare the admin, switch and publish.
+- That message with business details means the whole `open-shop` skill: fit the shop to
+  the brand first, then connect, copy, prepare the admin and publish. "DB 연동해줘",
+  "스토리지 연동해줘", or a request to edit products in the admin, start selling or take
+  orders means the same skill from its connect step.
 - Never add a second sample path or connect sample orders to payment.
-
-## First shop request
-
-For the first storefront request in a generated project, use the `shop-setup` skill
-while it is installed. It selects a brand reference, preserves commerce/admin
-behavior, shapes the sample shop and removes only its own bootstrap files
-after successful checks. Do not run that one-time cleanup in this source repository.
 
 ## Development Flow
 
@@ -250,7 +253,7 @@ credentials or print secret values.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -267,8 +270,17 @@ first-time app setup again. Preserve checkout's layout and payment widget lifecy
 when extending navigation. No migration in `migrations/` is applied by the template;
 `open-shop` applies them once the user has agreed.
 
-A detail page body is `products.detail` (`src/lib/commerce/product-detail.ts`): scenes,
-swatches, facts, table, notice. A home section with an `image` shows it large beside its
+The look is one idea: products stand half under water. `Dip` (`src/services/app/_components/dip.tsx`)
+draws a white-background product photo twice with `mix-blend-mode: multiply`, above and below the
+surface. Never give an ancestor of `Dip` an opacity, transform or z-index of its own: the white
+background would show. The first product photo is always shot on pure white, 4:5.
+`src/lib/routine.ts` builds 「내 순서 만들기」 from the home document (`routine`, `concerns`) and each
+product's `detail.concerns`; the home, the detail page and `/routine` share it. Banners need a wide
+photo (2.3:1) and a separate portrait one (3:4, `mobileImage`).
+Cosmetics copy never claims treatment, regeneration, acne improvement or clinical numbers.
+
+A detail page body is `products.detail` (`src/lib/commerce/product-detail.ts`): concerns, texture,
+scenes, swatches, ingredients, howto, facts, table, notice. A home section with an `image` shows it large beside its
 products, so it also serves as a lookbook entry. Whatever a design adds to a screen must
 be editable in the admin and copied by `pnpm seed:catalog`.
 

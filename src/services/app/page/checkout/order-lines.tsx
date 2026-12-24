@@ -11,9 +11,19 @@ export function OrderLines({
       {items.map((line) => (
         <div
           key={line.skuId}
-          className="flex items-center justify-between gap-3 border-t border-border pt-4"
+          className="flex items-center justify-between gap-4 border-t border-border pt-4"
         >
-          <span>
+          {line.image && (
+            <span className="sr-thumb">
+              <img
+                src={line.image.thumb ?? line.image.url}
+                width={line.image.width}
+                height={line.image.height}
+                alt=""
+              />
+            </span>
+          )}
+          <span className="flex-1">
             {line.name}
             <small className="block text-muted-foreground">
               {line.optionLabel} × {line.quantity}
@@ -23,7 +33,7 @@ export function OrderLines({
         </div>
       ))}
       <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
-        배송비<b>{formatMoney(shippingFee)}</b>
+        배송비<b>{shippingFee ? formatMoney(shippingFee) : "무료"}</b>
       </div>
     </>
   );

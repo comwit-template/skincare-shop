@@ -8,6 +8,24 @@ const cell = z.string().trim().max(40);
  * 모든 칸은 비워 둘 수 있고, 비운 칸은 화면에 나오지 않는다.
  */
 export const productDetailSchema = z.object({
+  /** 한글 상품명 위에 가늘게 나오는 영어 이름. */
+  label: z.string().trim().max(30).default(""),
+  /** 어울리는 피부 고민. 홈 문서의 고민 이름과 같아야 거르기와 「내 순서 만들기」에 나온다. */
+  concerns: z.array(z.string().trim().min(1).max(20)).max(8).default([]),
+  /** 제형. 홈 문서의 제형 이름과 같아야 거르기에 나온다. */
+  texture: z.string().trim().max(20).default(""),
+  /** 주요 성분과 짧은 설명. 전성분은 `facts` 에 적는다. */
+  ingredients: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(40),
+        text: z.string().trim().max(120).default(""),
+      }),
+    )
+    .max(8)
+    .default([]),
+  /** 쓰는 방법. 위에서부터 차례대로 읽는다. */
+  howto: z.array(z.string().trim().min(1).max(160)).max(6).default([]),
   /** 큰 사진과 짧은 글. 위에서부터 이어진다. */
   scenes: z
     .array(

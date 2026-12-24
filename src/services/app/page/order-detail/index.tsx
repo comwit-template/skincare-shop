@@ -25,37 +25,38 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
       </p>
     );
   return (
-    <main className="shop-section">
+    <main className="shop-section sr-narrow">
       <h1 className="shop-page-title">주문 상세</h1>
       <p>
         {order.number} · {order.createdLabel}
       </p>
-      <p className="mt-3">
+      <p className="mt-1 mb-8">
         {order.statusLabel} · {order.paymentLabel} · {order.fulfillmentLabel}
       </p>
       <ul className="shop-cart-list">
         {order.items.map((item) => (
           <li key={item.id}>
             {item.image && (
-              <img
-                src={item.image.thumb ?? item.image.url}
-                width={item.image.width}
-                height={item.image.height}
-                alt=""
-                className="w-20"
-              />
+              <span className="sr-thumb">
+                <img
+                  src={item.image.thumb ?? item.image.url}
+                  width={item.image.width}
+                  height={item.image.height}
+                  alt=""
+                />
+              </span>
             )}
             <div>
               <h2>{item.name}</h2>
               <p>
                 {item.optionLabel} · {item.quantity}개
               </p>
-              <strong>{item.priceLabel}</strong>
             </div>
+            <strong>{item.priceLabel}</strong>
           </li>
         ))}
       </ul>
-      <dl className="my-8 grid gap-3">
+      <dl className="sr-facts my-8">
         <div>
           <dt>상품 금액</dt>
           <dd>{order.subtotalLabel}</dd>

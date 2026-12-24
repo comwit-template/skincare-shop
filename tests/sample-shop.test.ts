@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import sharp from "sharp";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { productDetailSchema } from "@/lib/commerce";
 import {
@@ -7,6 +8,7 @@ import {
   sampleData,
   sampleOrders,
 } from "@/lib/sample-shop";
+import { buildRoutine, ROUTINE_COUNTS } from "@/lib/routine";
 import { SETUP_PROMPT } from "@/lib/setup-prompt";
 import { samplePhotos } from "../scripts/seed/catalog";
 
@@ -32,6 +34,7 @@ const { products, categories, home } = sampleData;
 it("links every banner, section, category and swatch to something that exists", async () => {
   const links = [
     "/products",
+    "/routine",
     ...categories.map((category) => "/products?category=" + category.id),
     ...products.map((product) => "/products/" + product.id),
   ];
@@ -61,6 +64,79 @@ it("has every picture file and stays inside the limits of the admin form", () =>
   );
   for (const detail of JSON.parse(absolute))
     expect(productDetailSchema.parse(detail)).toEqual(detail);
+});
+
+it("ties every concern, texture and routine step to products that can be bought", async () => {
+  const { concerns, textures, routine } = home;
+  const names = concerns.map((concern) => concern.name);
+  for (const product of products) {
+    for (const concern of product.detail.concerns)
+      expect(names).toContain(concern);
+    expect(textures.map((texture) => texture.name)).toContain(
+      product.detail.texture,
+    );
+  }
+  for (const { name } of textures) {
+    const { items } = await sampleCatalog.findAll(
+      { search: "", status: "", texture: name },
+      { page: 1, limit: 50 },
+    );
+    expect(items.length, name).toBeGreaterThan(0);
+  }
+  for (const concern of names)
+    for (const count of ROUTINE_COUNTS) {
+      const steps = buildRoutine(home, products, concern, count);
+      // 단계마다 고민에 맞는 상품이 있고, 순서는 홈에 적은 순서를 따른다.
+      expect(steps.map((step) => step.categoryId)).toEqual(
+        routine.filter((s) => s.from <= count).map((s) => s.categoryId),
+      );
+      for (const { product } of steps)
+        expect(product.detail.concerns, `${concern} ${product.name}`).toContain(
+          concern,
+        );
+    }
+});
+
+it("changes only the swapped step and skips a step that is sold out", () => {
+  const [concern] = home.concerns;
+  const before = buildRoutine(home, products, concern.name, 5);
+  const step = before.find(({ choices }) => choices.length > 1)!;
+  const other = step.choices.find(({ id }) => id !== step.product.id)!;
+  const after = buildRoutine(home, products, concern.name, 5, {
+    [step.categoryId]: other.id,
+  });
+  expect(after.map((s) => s.product.id)).toEqual(
+    before.map((s) =>
+      s.categoryId === step.categoryId ? other.id : s.product.id,
+    ),
+  );
+  const soldOut = products.map((product) =>
+    product.categoryId === step.categoryId
+      ? {
+          ...product,
+          skus: product.skus.map((sku) => ({ ...sku, available: 0 })),
+        }
+      : product,
+  );
+  expect(
+    buildRoutine(home, soldOut, concern.name, 5).map((s) => s.categoryId),
+  ).not.toContain(step.categoryId);
+});
+
+it("uses each photo at the ratio of its place", async () => {
+  for (const [url, file] of Object.entries(samplePhotos())) {
+    const { width, height } = await sharp(file).metadata();
+    expect(width! / height!, url).toBeCloseTo(
+      url.includes("banner")
+        ? url.includes("-m.")
+          ? 3 / 4
+          : 2.295
+        : url.includes("texture")
+          ? 1
+          : 4 / 5,
+      1,
+    );
+  }
 });
 
 it("filters by category and searches names without spaces", async () => {
@@ -111,7 +187,13 @@ it.each([
 
 it("shows the same setup message in the admin guide, README and AGENTS", () => {
   for (const file of ["README.md", "AGENTS.md"]) {
-    const text = readFileSync(file, "utf8").replaceAll(/\n\s*>? ?/g, " ");
+    // 인용 표시와 들여쓰기만 떼고 줄까지 비교한다.
+    const text = readFileSync(file, "utf8").replaceAll(/^ *> ?/gm, "");
     expect(text, file).toContain(SETUP_PROMPT);
   }
+  // 작업 화면의 입력칸에 그대로 들어간다. 채울 빈칸이 줄마다 하나씩 있어야 한다.
+  expect(SETUP_PROMPT.length).toBeLessThanOrEqual(1000);
+  const blanks = SETUP_PROMPT.split("\n").filter((line) => line.endsWith(":"));
+  expect(blanks.length).toBeGreaterThanOrEqual(5);
+  expect(blanks.length).toBeLessThanOrEqual(8);
 });

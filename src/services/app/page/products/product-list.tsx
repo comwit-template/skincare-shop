@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { Button } from "@/lib/components/ui/button";
 import { useCatalog } from "@/services/app/state/catalog";
 import { storefrontText } from "@/lib/ui-text";
 import { EmptyState } from "@/lib/components/ui/empty-state";
@@ -9,12 +11,14 @@ import { ProductCard } from "@/services/app/_components/product-card";
 // 이 목록이 받은 URL 조건을 사용한다. 상세로 전환하는 중에도 목록의 조건은 바뀌지 않는다.
 export function ProductList({ params }: { params: URLSearchParams }) {
   const categoryId = params.get("category") || undefined;
+  const concern = params.get("concern") || undefined;
+  const texture = params.get("texture") || undefined;
   const search = (params.get("search") ?? "").trim().slice(0, 120);
   const raw = Number(params.get("page"));
   const page = Number.isInteger(raw) && raw > 0 && raw <= 100_000 ? raw : 1;
   const catalog = useCatalog((state) => ({
     list: state.list.suspend({
-      filter: { ...state.filter, categoryId, search },
+      filter: { ...state.filter, categoryId, concern, texture, search },
       pageable: { page, limit: 20 },
     }),
     actions: state.actions,
@@ -24,7 +28,17 @@ export function ProductList({ params }: { params: URLSearchParams }) {
   if (list.isError)
     return <p className="mt-8 text-body text-destructive">{list.error}</p>;
   if (list.data.items.length === 0)
-    return <EmptyState className="mt-8" title={storefrontText.empty} />;
+    return (
+      <EmptyState
+        className="mt-8"
+        title={storefrontText.empty}
+        action={
+          <Button asChild variant="outline">
+            <Link href="/products">전체 상품 보기</Link>
+          </Button>
+        }
+      />
+    );
 
   return (
     <>

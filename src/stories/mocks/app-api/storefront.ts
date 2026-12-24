@@ -5,6 +5,9 @@ export const storefront = {
     name: db.settings.name,
     banners: db.storefront.banners.filter((banner) => banner.enabled),
     categories: db.categories,
+    concerns: db.storefront.concerns ?? [],
+    textures: db.storefront.textures ?? [],
+    routine: db.storefront.routine ?? [],
     collections: db.storefront.collections
       .map((section) => ({
         title: section.title,
