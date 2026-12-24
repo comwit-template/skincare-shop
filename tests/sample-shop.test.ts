@@ -99,19 +99,22 @@ it("ties every concern, texture and routine step to products that can be bought"
 
 it("changes only the swapped step and skips a step that is sold out", () => {
   const [concern] = home.concerns;
-  const before = buildRoutine(home, products, concern.name, 5);
-  const step = before.find(({ choices }) => choices.length > 1)!;
-  const other = step.choices.find(({ id }) => id !== step.product.id)!;
-  const after = buildRoutine(home, products, concern.name, 5, {
-    [step.categoryId]: other.id,
+  // 상품이 하나뿐인 가게에서도 바꾸기를 확인하도록 첫 단계에 상품을 하나 더 둔다.
+  const [{ categoryId }] = home.routine;
+  const first = products.find((product) => product.categoryId === categoryId)!;
+  const other = { ...first, id: "other", detail: { ...first.detail } };
+  const all = [...products, other];
+  const before = buildRoutine(home, all, concern.name, 5);
+  const step = before.find((s) => s.categoryId === categoryId)!;
+  expect(step.choices).toContain(other);
+  const after = buildRoutine(home, all, concern.name, 5, {
+    [categoryId]: other.id,
   });
   expect(after.map((s) => s.product.id)).toEqual(
-    before.map((s) =>
-      s.categoryId === step.categoryId ? other.id : s.product.id,
-    ),
+    before.map((s) => (s.categoryId === categoryId ? other.id : s.product.id)),
   );
-  const soldOut = products.map((product) =>
-    product.categoryId === step.categoryId
+  const soldOut = all.map((product) =>
+    product.categoryId === categoryId
       ? {
           ...product,
           skus: product.skus.map((sku) => ({ ...sku, available: 0 })),
@@ -120,7 +123,7 @@ it("changes only the swapped step and skips a step that is sold out", () => {
   );
   expect(
     buildRoutine(home, soldOut, concern.name, 5).map((s) => s.categoryId),
-  ).not.toContain(step.categoryId);
+  ).not.toContain(categoryId);
 });
 
 it("uses each photo at the ratio of its place", async () => {

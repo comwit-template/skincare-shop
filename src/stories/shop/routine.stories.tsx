@@ -7,8 +7,14 @@ import { sampleData } from "@/lib/sample-shop";
 import Routine from "@/services/app/page/routine";
 import { sampleStore } from "../fixtures";
 
-const { home, products } = sampleData;
+const { home } = sampleData;
 const [concern] = home.concerns;
+// 상품을 줄여도 바꾸기를 볼 수 있게 첫 단계에 상품을 하나 더 둔다.
+const first = sampleData.products.find(
+  (product) => product.categoryId === home.routine[0].categoryId,
+)!;
+const other = { ...first, id: "routine-other", name: "바꿔 볼 상품" };
+const products = [...sampleStore.products, other];
 const meta = {
   title: "쇼핑몰/내 순서 만들기",
   parameters: {
@@ -27,11 +33,9 @@ type Story = StoryObj<typeof meta>;
 export const Sample: Story = { name: "견본 상점" };
 export const Swap: Story = {
   name: "한 단계 바꾸기",
+  parameters: { apiMock: { data: { ...sampleStore, products } } },
   play: async ({ canvasElement }) => {
-    const step = buildRoutine(home, products, concern.name, 4).find(
-      ({ choices }) => choices.length > 1,
-    )!;
-    const other = step.choices.find(({ id }) => id !== step.product.id)!;
+    const [step] = buildRoutine(home, products, concern.name, 4);
     const canvas = within(canvasElement);
     await userEvent.click(
       await canvas.findByRole("button", { name: `${step.name} 바꾸기` }),

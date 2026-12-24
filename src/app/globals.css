@@ -496,6 +496,14 @@
 /* 칸이 좁아도 넓은 용기가 잘리지 않게 옆 칸까지 겹쳐 그린다. 곱하기라 겹친 흰색은 보이지 않는다. */
 .sr-lineup :is(.sr-dip-air, .sr-dip-water) {
   inset-inline: -24%;
+  display: grid;
+  justify-content: center;
+}
+/* 칸 너비와 상관없이 원본 비율과 바닥 높이를 지킨다. */
+.sr-lineup .sr-dip img {
+  width: auto;
+  max-width: none;
+  height: var(--h);
 }
 /* 섞이는 상자가 아니라 사진만 움직여야 흰 바탕이 드러나지 않는다. */
 .sr-lineup .sr-dip img {
@@ -754,8 +762,6 @@
   grid-column: 1 / -1;
 }
 .shop-product-info {
-  position: sticky;
-  top: 0;
   padding: 24px 48px 48px 64px;
 }
 .shop-product-info .sr-latin {
@@ -987,7 +993,7 @@
   white-space: nowrap;
 }
 .sr-order {
-  --h: 340px;
+  --h: 400px;
   max-width: 1440px;
   margin: 0 auto;
   padding: 128px 48px 0;
@@ -1047,7 +1053,7 @@
   grid-template-columns: 1fr auto;
   align-items: end;
   gap: 8px 32px;
-  padding: 40px 48px 32px;
+  padding: 12px 48px 24px;
 }
 .sr-routine-head h1 {
   grid-column: 1 / -1;
@@ -1087,9 +1093,9 @@
   font-weight: 500;
 }
 .sr-pool {
-  --h: 420px;
-  --top: 32px;
-  padding: var(--top) 48px 40px;
+  --h: 390px;
+  --top: 20px;
+  padding: var(--top) 48px 16px;
 }
 .sr-lineup-buy {
   display: flex;
@@ -1108,12 +1114,16 @@
   text-decoration-color: var(--silver);
   text-underline-offset: 5px;
 }
+/* 합계와 담기는 긴 화면에서도 늘 보이게 아래에 붙인다. */
 .sr-routine-buy {
+  position: sticky;
+  bottom: 0;
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 32px;
-  padding: 28px 48px 0;
+  padding: 16px 48px;
+  background: var(--canvas);
 }
 .sr-routine-buy p {
   display: flex;
@@ -1537,7 +1547,6 @@
     scroll-snap-align: start;
   }
   .shop-product-info {
-    position: static;
     padding: 24px 20px 0;
   }
   .shop-product-info .sr-latin {
@@ -1633,6 +1642,7 @@
     display: block;
   }
   .sr-routine-buy {
+    position: static;
     flex-wrap: wrap;
     gap: 12px;
     padding: 16px 20px 0;
