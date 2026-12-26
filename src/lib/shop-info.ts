@@ -5,7 +5,7 @@ export const shopInfo = {
   wordmark: "soft rain",
   /** 검색 결과와 공유 미리보기에 나오는 한 문장. */
   description:
-    "비 갠 아침의 물빛을 닮은 스킨케어. 피부 고민과 단계 수를 고르면 바르는 순서대로 담아 드려요.",
+    "피부 고민에 맞춰 세안부터 보습까지 3~5단계 루틴을 만들고, 제품별 용량과 가격을 비교하세요.",
   company: "소프트레인",
   owner: "홍길동",
   businessNumber: "000-00-00000",
@@ -14,7 +14,7 @@ export const shopInfo = {
   /** 하단에 나온다. 비우면 나오지 않는다. */
   hours: "평일 10:00–17:00",
   /** 배송 안내. 상품 상세의 구매 버튼 아래에 나온다. 비우면 나오지 않는다. */
-  delivery: "출고일과 배송비를 적어 주세요",
+  delivery: "3,000원 · 50,000원 이상 무료",
   phone: "010-0000-0000",
   email: "hello@example.com",
 } as const;

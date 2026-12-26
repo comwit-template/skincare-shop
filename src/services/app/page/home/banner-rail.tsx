@@ -94,7 +94,18 @@ export function BannerRail({
                 >
                   {banner.title}
                 </strong>
-                {banner.text && <span>{banner.text}</span>}
+                {banner.text && (
+                  <span
+                    className={
+                      banner.href === "/routine" ? "sr-routine-link" : undefined
+                    }
+                  >
+                    {banner.text}
+                    {banner.href === "/routine" && (
+                      <ArrowRight aria-hidden="true" />
+                    )}
+                  </span>
+                )}
               </span>
             )}
           </Link>

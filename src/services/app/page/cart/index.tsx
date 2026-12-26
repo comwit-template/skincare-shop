@@ -54,7 +54,7 @@ function CartItems({ userId }: { userId: string }) {
         <p>아직 담은 상품이 없어요.</p>
         <div>
           <Button size="lg" asChild>
-            <Link href="/routine">내 순서 만들기</Link>
+            <Link href="/routine">루틴 만들기</Link>
           </Button>
           <Button size="lg" variant="outline" asChild>
             <Link href="/products">상품 둘러보기</Link>
@@ -128,11 +128,11 @@ function CartItems({ userId }: { userId: string }) {
         </dl>
         {state.busy || cart.items.some((item) => !item.purchasable) ? (
           <Button size="lg" disabled>
-            주문하기
+            주문서 보기
           </Button>
         ) : (
           <Button size="lg" asChild>
-            <Link href="/checkout">주문하기</Link>
+            <Link href="/checkout">주문서 보기</Link>
           </Button>
         )}
       </div>

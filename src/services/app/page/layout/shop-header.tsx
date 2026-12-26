@@ -36,7 +36,7 @@ function StoreNavigation({ showMenu }: { showMenu: boolean }) {
         {showMenu && (
           <>
             <Link href="/routine" className="sr-tools-text">
-              내 순서 만들기
+              루틴 만들기
             </Link>
             <SearchButton />
             <Link href="/account" aria-label="내 계정">

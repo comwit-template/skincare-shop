@@ -40,7 +40,7 @@ export function ConcernLineup({ home }: { home: StorefrontView }) {
         <p>
           <span>{concern.text}</span>
           <Link href={routineHref(concern.name)} className="sr-more">
-            이 순서로 담기 <ArrowRight />
+            단계별 상품 보기 <ArrowRight />
           </Link>
         </p>
       </div>

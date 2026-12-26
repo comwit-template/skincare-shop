@@ -11,7 +11,7 @@ export default function Routine() {
         <Suspense
           fallback={
             <div className="shop-loading" role="status">
-              순서를 놓는 중…
+              루틴을 불러오는 중…
             </div>
           }
         >

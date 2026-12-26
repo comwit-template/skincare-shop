@@ -48,6 +48,7 @@ export function SwapPanel({
               <b>{product.name}</b>
               <small>
                 {[
+                  buyableSku(product)?.optionLabel,
                   product.detail.texture,
                   product.detail.concerns.includes(concern) && concern,
                 ]

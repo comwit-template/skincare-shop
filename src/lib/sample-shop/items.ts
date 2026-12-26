@@ -21,7 +21,7 @@ export type SampleItem = {
   soldOut?: string[];
   /** 옵션 값에 붙이는 색과 사진. */
   swatches?: { value: string; color?: string; image?: string }[];
-  /** 아래 `concerns` 의 이름. 거르기와 「내 순서 만들기」가 이것으로 고른다. 앞에 있는 상품이 먼저 놓인다. */
+  /** 아래 `concerns` 의 이름. 거르기와 「루틴 만들기」가 이것으로 고른다. 앞에 있는 상품이 먼저 놓인다. */
   concerns?: string[];
   /** 아래 `textures` 의 이름. */
   texture?: string;
@@ -40,7 +40,7 @@ export function pictureSize(file: string): [width: number, height: number] {
   return [1000, 1250];
 }
 
-/** 바르는 순서대로 적는다. 여기 순서가 메뉴와 「내 순서 만들기」의 순서다. */
+/** 바르는 순서대로 적는다. 여기 순서가 메뉴와 「루틴 만들기」의 순서다. */
 export const categories: { id: string; name: string; image?: string }[] = [
   { id: "cleanser", name: "세안" },
   { id: "toner", name: "토너" },
@@ -59,11 +59,14 @@ export const routine: { category: string; from: 3 | 4 | 5 }[] = [
 ];
 
 export const concerns = [
-  { name: "건조한 날", text: "물기를 먼저 채우고 크림으로 덮어요." },
-  { name: "번들거리는 날", text: "가볍게 씻고, 얇게 바르고 끝내요." },
-  { name: "예민한 날", text: "단순하게, 눌러서 천천히 발라요." },
-  { name: "푸석한 날", text: "묽은 것부터 여러 번 겹쳐 발라요." },
-  { name: "거친 날", text: "부드럽게 닦아 내고 매끈하게 마무리해요." },
+  { name: "건조한 날", text: "토너로 수분을 보충한 뒤 크림으로 마무리하세요." },
+  { name: "번들거리는 날", text: "세안 후 가벼운 제형을 얇게 펴 바르세요." },
+  { name: "예민한 날", text: "문지르지 말고 손바닥으로 가볍게 눌러 바르세요." },
+  { name: "푸석한 날", text: "묽은 제품부터 한 겹씩 덧바르세요." },
+  {
+    name: "거친 날",
+    text: "토너 패드로 부드럽게 닦고 거친 부위에는 밤을 덧바르세요.",
+  },
 ];
 
 export const textures = [
@@ -92,7 +95,7 @@ export const items: SampleItem[] = [
     category: "cleanser",
     ...sizes({ "150ml": 18000, "300ml": 29000 }),
     description:
-      "물에 닿으면 얇게 풀리는 투명한 젤 클렌저예요. 아침 세안에도 당김 없이 가볍게 씻겨요.",
+      "거품이 적은 투명 젤 클렌저입니다. 아침에 가볍게 세안할 때 쓰기 좋습니다.",
     images: shots("first-drop"),
     concerns: ["건조한 날", "예민한 날", "번들거리는 날"],
     texture: "젤",
@@ -102,8 +105,8 @@ export const items: SampleItem[] = [
       ["알란토인", "부드러운 사용감을 더해요."],
     ],
     howto: [
-      "젖은 손에 한두 번 펌핑해요.",
-      "얼굴에 둥글게 문지른 뒤 미지근한 물로 헹궈요.",
+      "젖은 손에 1~2회 펌핑해 주세요.",
+      "얼굴에 원을 그리듯 문지른 뒤 미지근한 물로 헹궈 주세요.",
     ],
     scenes: [
       {
@@ -120,18 +123,18 @@ export const items: SampleItem[] = [
     category: "toner",
     ...sizes({ "200ml": 22000, "400ml": 36000 }),
     description:
-      "물처럼 묽은 토너예요. 세안하고 바로, 물기가 마르기 전에 손으로 눌러 발라요.",
+      "물처럼 묽은 토너입니다. 세안 후 물기가 마르기 전에 손바닥으로 눌러 바르세요.",
     images: shots("still-water"),
     concerns: ["건조한 날", "번들거리는 날", "예민한 날"],
     texture: "워터",
     ingredients: [
-      ["히알루론산", "물기를 머금는 보습 성분이에요."],
+      ["히알루론산", "수분을 머금는 보습 성분이에요."],
       ["판테놀", "촉촉함이 오래 남게 도와요."],
-      ["글리세린", "바른 자리가 당기지 않게 해요."],
+      ["글리세린", "피부에 수분감을 더해요."],
     ],
     howto: [
-      "손바닥에 동전 크기로 덜어요.",
-      "얼굴을 감싸듯 눌러 바르고, 건조한 날은 한 번 더 겹쳐요.",
+      "손바닥에 동전 크기만큼 덜어 주세요.",
+      "얼굴을 감싸듯 눌러 바르고 건조한 곳에는 한 번 더 덧바르세요.",
     ],
     scenes: [
       {
@@ -147,25 +150,24 @@ export const items: SampleItem[] = [
     name: "클리어 드롭 세럼",
     category: "serum",
     ...sizes({ "30ml": 32000, "50ml": 46000 }),
-    description:
-      "스포이트로 두세 방울. 얼굴 전체에 얇게 퍼지는 투명한 수분 세럼이에요.",
+    description: "얼굴 전체에 얇게 펴 바르는 투명한 수분 세럼입니다.",
     images: shots("clear-drop"),
     concerns: ["건조한 날", "번들거리는 날"],
     texture: "앰플",
     ingredients: [
-      ["히알루론산", "물기를 머금는 보습 성분이에요."],
+      ["히알루론산", "수분을 머금는 보습 성분이에요."],
       ["베타인", "산뜻하게 마무리돼요."],
       ["녹차추출물", "산뜻한 사용감을 더해요."],
     ],
     howto: [
-      "토너를 바른 다음 두세 방울을 떨어뜨려요.",
-      "볼에서 바깥쪽으로 펴고, 남은 양은 목까지 발라요.",
+      "토너를 바른 뒤 스포이트로 2~3방울 덜어 주세요.",
+      "볼에서 바깥쪽으로 펴 바르고 남은 세럼은 목에 발라 주세요.",
     ],
     scenes: [
       {
         image: "texture-ampoule.webp",
         title: "또르르 맺히는 앰플",
-        text: "묽지 않고 살짝 도톰해서 흘러내리지 않아요.",
+        text: "살짝 도톰해서 잘 흘러내리지 않아요.",
       },
     ],
   },
@@ -175,8 +177,7 @@ export const items: SampleItem[] = [
     name: "워터 크림",
     category: "cream",
     ...sizes({ "50ml": 34000, "100ml": 56000 }),
-    description:
-      "바르는 순간 물방울이 맺히는 젤 크림이에요. 무거운 크림이 부담스러울 때 좋아요.",
+    description: "가볍고 보송한 마무리를 원할 때 쓰기 좋은 젤 크림입니다.",
     images: shots("water-cream"),
     concerns: ["번들거리는 날", "푸석한 날"],
     texture: "젤",
@@ -186,8 +187,8 @@ export const items: SampleItem[] = [
       ["히알루론산", "산뜻한 수분감을 더해요."],
     ],
     howto: [
-      "마지막 단계에 진주알만큼 덜어요.",
-      "얼굴 전체에 펴고 손바닥으로 가볍게 눌러 마무리해요.",
+      "마지막 단계에 진주알 크기만큼 덜어 주세요.",
+      "얼굴 전체에 펴 바른 뒤 손바닥으로 가볍게 눌러 주세요.",
     ],
     scenes: [
       {
@@ -203,24 +204,23 @@ export const items: SampleItem[] = [
     name: "소프트 폼 클렌저",
     category: "cleanser",
     ...sizes({ "150ml": 17000 }),
-    description:
-      "누르면 바로 거품이 나와요. 문지를 필요 없이 거품만 굴려 씻어요.",
+    description: "펌프를 누르면 바로 거품이 나오는 폼 클렌저입니다.",
     images: shots("soft-foam"),
     concerns: ["푸석한 날", "예민한 날"],
     texture: "폼",
     ingredients: [
       ["쌀추출물", "부드럽게 씻기도록 도와요."],
-      ["글리세린", "헹군 뒤에도 당기지 않아요."],
+      ["글리세린", "세안 후 촉촉한 느낌을 남겨요."],
     ],
     howto: [
-      "물기 있는 얼굴에 거품을 두 번 짜서 올려요.",
-      "손끝으로 굴린 뒤 충분히 헹궈요.",
+      "2회 펌핑한 거품을 물기 있는 얼굴에 올려 주세요.",
+      "손끝으로 거품을 부드럽게 문지른 뒤 충분히 헹궈 주세요.",
     ],
     scenes: [
       {
         image: "texture-foam.webp",
         title: "촘촘하고 작은 거품",
-        text: "손으로 거품을 낼 필요가 없어 아침이 짧아져요.",
+        text: "손으로 따로 거품을 낼 필요가 없어요.",
       },
     ],
   },
@@ -231,7 +231,7 @@ export const items: SampleItem[] = [
     category: "cleanser",
     ...sizes({ "200ml": 26000 }),
     description:
-      "화장한 날 가장 먼저 쓰는 오일이에요. 물을 묻히면 우윳빛으로 바뀌며 씻겨요.",
+      "메이크업을 지울 때 마른 얼굴에 먼저 바르는 클렌징 오일입니다.",
     images: shots("rain-oil"),
     concerns: ["거친 날", "푸석한 날"],
     texture: "오일",
@@ -240,8 +240,8 @@ export const items: SampleItem[] = [
       ["호호바오일", "부드럽게 문질러져요."],
     ],
     howto: [
-      "마른 손과 얼굴에 두세 번 펌핑해 문질러요.",
-      "물을 조금 묻혀 우윳빛이 되면 헹궈요.",
+      "마른 손에 2~3회 펌핑한 뒤 물기 없는 얼굴에 부드럽게 문질러 주세요.",
+      "물을 조금씩 섞어 오일이 우윳빛으로 변하면 헹궈 주세요.",
     ],
     scenes: [
       {
@@ -257,17 +257,19 @@ export const items: SampleItem[] = [
     name: "밀크 레인 토너",
     category: "toner",
     ...sizes({ "200ml": 26000 }),
-    description:
-      "뽀얀 우윳빛 토너예요. 한 번만 발라도 로션을 바른 듯 부드러워요.",
+    description: "로션처럼 부드러운 사용감의 우윳빛 토너입니다.",
     images: shots("milk-rain"),
     concerns: ["푸석한 날", "건조한 날"],
     texture: "밀크",
     ingredients: [
-      ["세라마이드", "촉촉한 느낌을 오래 붙잡아 줘요."],
+      ["세라마이드", "촉촉함을 유지하는 보습 성분이에요."],
       ["쌀추출물", "부드러운 우윳빛을 내요."],
       ["스쿠알란", "가볍게 감싸요."],
     ],
-    howto: ["흔들어서 손에 덜어요.", "볼과 이마부터 천천히 눌러 발라요."],
+    howto: [
+      "용기를 흔든 뒤 손에 덜어 주세요.",
+      "볼과 이마부터 천천히 눌러 바르세요.",
+    ],
     scenes: [
       {
         image: "texture-milk.webp",
@@ -283,7 +285,7 @@ export const items: SampleItem[] = [
     category: "toner",
     ...sizes({ "60매": 24000 }),
     description:
-      "토너를 넉넉히 적신 순면 패드예요. 닦아 내거나 볼에 잠깐 올려 두세요.",
+      "토너를 적신 순면 패드입니다. 세안 후 피부를 닦거나 볼에 잠깐 올려 두세요.",
     images: shots("wet-pad"),
     concerns: ["거친 날"],
     texture: "워터",
@@ -292,13 +294,13 @@ export const items: SampleItem[] = [
       ["베타인", "촉촉함을 남겨요."],
     ],
     howto: [
-      "세안한 뒤 도톰한 면으로 얼굴을 한 번 닦아요.",
-      "뒤집어서 건조한 곳에 3분쯤 올려 둬요.",
+      "세안 후 도톰한 면으로 얼굴을 한 번 닦아 주세요.",
+      "패드를 뒤집어 건조한 곳에 약 3분간 올려 두세요.",
     ],
     scenes: [
       {
         image: "texture-water.webp",
-        title: "마지막 한 장까지 촉촉하게",
+        title: "토너를 넉넉히 머금은 순면",
         text: "토너를 바닥에 고일 만큼 담았어요.",
       },
     ],
@@ -310,23 +312,23 @@ export const items: SampleItem[] = [
     category: "essence",
     ...sizes({ "100ml": 21000 }),
     description:
-      "안개처럼 곱게 뿌려지는 에센스예요. 손이 닿지 않아 겹쳐 바르기 편해요.",
+      "얼굴에 손을 대지 않고 덧바를 수 있는 미스트 타입 에센스입니다.",
     images: shots("mist-layer"),
     concerns: ["푸석한 날", "예민한 날", "번들거리는 날"],
     texture: "워터",
     ingredients: [
-      ["글리세린", "뿌린 뒤 금세 날아가지 않게 해요."],
+      ["글리세린", "미스트에 촉촉한 사용감을 더해요."],
       ["알란토인", "순한 사용감을 더해요."],
     ],
     howto: [
-      "한 뼘 떨어져서 두세 번 뿌려요.",
-      "마르기 전에 다음 단계를 발라요.",
+      "얼굴에서 한 뼘 떨어진 곳에서 2~3회 뿌려 주세요.",
+      "미스트가 마르기 전에 다음 제품을 바르세요.",
     ],
     scenes: [
       {
         image: "texture-water.webp",
         title: "아주 고운 물 입자",
-        text: "화장한 위에 뿌려도 물방울이 크게 맺히지 않아요.",
+        text: "메이크업 위에 뿌려도 물방울이 크게 맺히지 않아요.",
       },
     ],
   },
@@ -337,21 +339,24 @@ export const items: SampleItem[] = [
     category: "essence",
     ...sizes({ "100ml": 28000, "150ml": 38000 }),
     description:
-      "물웅덩이처럼 도톰하게 고이는 수분 에센스예요. 토너만으로 모자란 날에 더해요.",
+      "토너 다음에 바르는 수분 에센스입니다. 묽은 미스트보다 도톰한 제형입니다.",
     images: shots("deep-puddle"),
     concerns: ["건조한 날", "거친 날"],
     texture: "앰플",
     ingredients: [
-      ["히알루론산", "도톰한 수분감을 만들어요."],
+      ["히알루론산", "수분을 머금는 보습 성분이에요."],
       ["글리세린", "촉촉함이 이어져요."],
-      ["병풀추출물", "순한 풀 우린 물이에요."],
+      ["병풀추출물", "병풀에서 얻은 식물성 성분이에요."],
     ],
-    howto: ["손바닥에 덜어 두 손으로 넓게 펴요.", "얼굴을 감싸 천천히 눌러요."],
+    howto: [
+      "손바닥에 덜어 양손에 넓게 펴 주세요.",
+      "양손으로 얼굴을 감싸 천천히 눌러 주세요.",
+    ],
     scenes: [
       {
         image: "texture-ampoule.webp",
         title: "도톰하게 고이는 에센스",
-        text: "두드리지 않아도 손의 온도로 스며들어요.",
+        text: "손바닥으로 감싸듯 눌러 바르기 좋아요.",
       },
     ],
   },
@@ -361,8 +366,7 @@ export const items: SampleItem[] = [
     name: "캄 드롭 세럼",
     category: "serum",
     ...sizes({ "30ml": 34000 }),
-    description:
-      "가볍고 순한 느낌의 우윳빛 세럼이에요. 이것저것 바르기 싫은 날 하나만 발라요.",
+    description: "토너 다음에 가볍게 덧바르는 우윳빛 세럼입니다.",
     images: shots("calm-drop"),
     concerns: ["예민한 날", "푸석한 날"],
     texture: "밀크",
@@ -372,14 +376,14 @@ export const items: SampleItem[] = [
       ["세라마이드", "부드럽게 감싸요."],
     ],
     howto: [
-      "토너 다음에 서너 방울을 덜어요.",
-      "문지르지 말고 손끝으로 눌러 발라요.",
+      "토너를 바른 뒤 3~4방울 덜어 주세요.",
+      "문지르지 말고 손끝으로 눌러 바르세요.",
     ],
     scenes: [
       {
         image: "texture-milk.webp",
         title: "묽은 우윳빛 세럼",
-        text: "겹쳐 발라도 밀리지 않아요.",
+        text: "한 겹씩 얇게 덧바르기 좋아요.",
       },
     ],
   },
@@ -389,8 +393,7 @@ export const items: SampleItem[] = [
     name: "듀 드롭 세럼",
     category: "serum",
     ...sizes({ "40ml": 38000 }),
-    description:
-      "바르고 나면 이슬이 맺힌 듯 은은하게 빛나요. 화장 전에 쓰기 좋은 세럼이에요.",
+    description: "메이크업 전에 은은한 윤기를 더하는 크림 타입 세럼입니다.",
     images: shots("dew-drop"),
     concerns: ["거친 날"],
     texture: "크림",
@@ -399,8 +402,8 @@ export const items: SampleItem[] = [
       ["쌀추출물", "결이 부드럽게 느껴져요."],
     ],
     howto: [
-      "한 번 펌핑해 볼, 이마, 턱에 나눠 찍어요.",
-      "결을 따라 바깥쪽으로 펴요.",
+      "1회 펌핑해 볼, 이마, 턱에 나눠 찍어 주세요.",
+      "피부 결을 따라 바깥쪽으로 펴 바르세요.",
     ],
     scenes: [
       {
@@ -416,8 +419,7 @@ export const items: SampleItem[] = [
     name: "클라우드 크림",
     category: "cream",
     ...sizes({ "50ml": 38000, "80ml": 54000 }),
-    description:
-      "구름처럼 폭신하고 진한 크림이에요. 자고 일어나도 촉촉함이 남아요.",
+    description: "건조한 볼과 입가에 눌러 바르는 진한 보습 크림입니다.",
     images: shots("cloud-cream"),
     concerns: ["건조한 날", "예민한 날"],
     texture: "크림",
@@ -427,8 +429,8 @@ export const items: SampleItem[] = [
       ["스쿠알란", "무겁지 않게 펴 발려요."],
     ],
     howto: [
-      "손등에 덜어 체온으로 살짝 녹여요.",
-      "건조한 볼과 입가부터 눌러 발라요.",
+      "손등에 덜어 체온으로 살짝 녹여 주세요.",
+      "건조한 볼과 입가부터 눌러 바르세요.",
     ],
     scenes: [
       {
@@ -444,8 +446,7 @@ export const items: SampleItem[] = [
     name: "나이트 레인 밤",
     category: "cream",
     ...sizes({ "40g": 42000 }),
-    description:
-      "자기 전에 바르는 밤이에요. 입가, 팔꿈치처럼 유난히 거친 곳에 덧발라도 좋아요.",
+    description: "잠들기 전 입가와 팔꿈치처럼 거친 부위에 덧바르는 밤입니다.",
     images: shots("night-balm"),
     concerns: ["거친 날"],
     texture: "밤",
@@ -454,8 +455,8 @@ export const items: SampleItem[] = [
       ["호호바오일", "매끈한 막을 만들어요."],
     ],
     howto: [
-      "콩알만큼 덜어 손끝에서 녹여요.",
-      "마지막 단계에 거친 곳부터 얇게 발라요.",
+      "콩알만큼 덜어 손끝으로 녹여 주세요.",
+      "마지막 단계에 거친 곳부터 얇게 펴 바르세요.",
     ],
     scenes: [
       {
@@ -485,22 +486,23 @@ export const banners: {
     mobileImage: "banner-1-m.webp",
     color: "#dbe4e8",
     title: "soft rain",
-    text: "비 갠 아침, 맑은 물 한 겹",
+    text: "피부 고민별 루틴 만들기",
+    href: "/routine",
   },
   {
     image: "banner-2.webp",
     mobileImage: "banner-2-m.webp",
     color: "#e1e8eb",
     title: "still water",
-    text: "묽은 것부터 천천히, 내 순서 만들기",
-    href: "/routine",
+    text: "세안 후 첫 단계, 토너 고르기",
+    category: "toner",
   },
   {
     image: "banner-3.webp",
     mobileImage: "banner-3-m.webp",
     color: "#dfe5e8",
     title: "bare day",
-    text: "맨얼굴의 아침",
+    text: "젤·폼·오일 클렌저 비교하기",
     category: "cleanser",
   },
   {
@@ -508,7 +510,7 @@ export const banners: {
     mobileImage: "banner-4-m.webp",
     color: "#e4eaec",
     title: "clear drop",
-    text: "두세 방울로 얇게 퍼지는 수분 세럼",
+    text: "2~3방울로 얇게 펴 바르는 수분 세럼",
     product: "clear-drop",
   },
 ];
@@ -531,15 +533,6 @@ export const sections: { title: string; image?: string; items: string[] }[] = [
   },
 ];
 
-/** 상품마다 「상품 정보」 아래에 붙는다. 판매하기 전에 포장에 적힌 내용으로 채울 자리다. */
-export const legalFacts: [name: string, value: string][] = [
-  ["전성분", "포장에 적힌 전성분을 그대로 적어 주세요"],
-  ["기능성 화장품", "심사받은 제품만 심사 내용을 그대로 적어 주세요"],
-  ["사용기한", "제조번호와 함께 적어 주세요"],
-  ["화장품책임판매업자", "회사 이름을 적어 주세요"],
-  ["제조국", "제조국을 적어 주세요"],
-  ["사용할 때 주의사항", "포장에 적힌 주의사항을 그대로 적어 주세요"],
-];
-
-export const detailNotice =
-  "견본 상품이에요. 사진은 AI로 만들었고 이름, 가격, 용량, 성분은 예시예요.";
+/** 판매 전 포장과 대조한 전성분, 기능성 심사 내용, 사용기한, 책임판매업자, 제조국, 주의사항은 상품별 facts에 입력한다. */
+export const legalFacts: [name: string, value: string][] = [];
+export const detailNotice = "";

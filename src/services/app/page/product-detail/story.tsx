@@ -44,7 +44,7 @@ export function Story({
       {order}
       {howto.length > 0 && (
         <section className="sr-split">
-          <h2>쓰는 방법</h2>
+          <h2>사용 방법</h2>
           <ol className="sr-howto">
             {howto.map((text, index) => (
               <li key={index}>{text}</li>

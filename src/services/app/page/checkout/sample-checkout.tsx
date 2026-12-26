@@ -16,9 +16,10 @@ export function SampleCheckout() {
     cart: shopper ? s.cart.load(shopper.id) : s.cart,
     cartActions: s.actions,
   }));
-  const { actions, pending } = useCheckout((s) => ({
+  const { actions, pending, error } = useCheckout((s) => ({
     actions: s.actions,
     pending: s.isSaving,
+    error: s.error,
   }));
   const hydrated = useHydrated();
   if (!cart.data || !hydrated) return null;
@@ -33,9 +34,14 @@ export function SampleCheckout() {
       <h1 className="shop-page-title">주문서</h1>
       <OrderLines items={cart.data.items} shippingFee={cart.data.shippingFee} />
       <p className="rounded-card bg-muted p-4 text-body-sm">
-        견본 상점이라 실제로 결제되거나 배송되지 않아요. 주문은 이 브라우저에만
-        남아요.
+        견본 주문은 이 브라우저에만 저장합니다. 판매자에게 주문을 보내지 않으며
+        실제 결제와 배송은 없습니다.
       </p>
+      {error && (
+        <p role="alert" className="text-destructive">
+          {error}
+        </p>
+      )}
       <Button
         className="h-[52px] w-full"
         size="lg"

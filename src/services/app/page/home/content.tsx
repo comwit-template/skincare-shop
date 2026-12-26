@@ -31,6 +31,11 @@ export function HomeContent({ newArrivals }: { newArrivals: ReactNode }) {
           </ul>
         </section>
       )}
+      {concerns.length > 0 && (
+        <Suspense fallback={<div className="sr-concerns" aria-busy="true" />}>
+          <ConcernLineup home={home} />
+        </Suspense>
+      )}
       {categories.length > 0 && (
         <nav aria-label="상품 카테고리" className="shop-categories">
           {categories.map((category) => (
@@ -47,11 +52,6 @@ export function HomeContent({ newArrivals }: { newArrivals: ReactNode }) {
             </Link>
           ))}
         </nav>
-      )}
-      {concerns.length > 0 && (
-        <Suspense fallback={<div className="sr-concerns" aria-busy="true" />}>
-          <ConcernLineup home={home} />
-        </Suspense>
       )}
       {textures.length > 0 && (
         <section className="sr-textures" aria-label="제형으로 고르기">

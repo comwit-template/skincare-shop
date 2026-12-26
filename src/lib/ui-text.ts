@@ -210,7 +210,7 @@ export const storefrontText = {
     home: "홈",
     products: "상품 목록",
     "product-detail": "상품 상세",
-    routine: "내 순서 만들기",
+    routine: "루틴 만들기",
     cart: "장바구니",
     checkout: "주문서",
     "checkout-result": "주문 결과",

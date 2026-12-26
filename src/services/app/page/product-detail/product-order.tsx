@@ -22,11 +22,11 @@ export function ProductOrder({ product }: { product: ProductView }) {
   return (
     <section className="sr-order">
       <h2>
-        {steps.length}단계 중 {at + 1}번째에 발라요
+        {steps.length}단계 루틴 중 {at + 1}번째
       </h2>
       <Lineup steps={steps} linked currentId={product.id} />
       <Link href={routineHref(concern, 5)} className="sr-more">
-        {concern}의 순서 보기 <ArrowRight />
+        {concern} 추천 루틴 보기 <ArrowRight />
       </Link>
     </section>
   );

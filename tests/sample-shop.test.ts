@@ -200,3 +200,23 @@ it("shows the same setup message in the admin guide, README and AGENTS", () => {
   expect(blanks.length).toBeGreaterThanOrEqual(5);
   expect(blanks.length).toBeLessThanOrEqual(8);
 });
+
+it("keeps the dry five-step routine and replacement prices through sample checkout", async () => {
+  const original = buildRoutine(home, products, "건조한 날", 5);
+  expect(original.reduce((sum, step) => sum + step.sku.price, 0)).toBe(138000);
+  const steps = buildRoutine(home, products, "건조한 날", 5, {
+    essence: "mist-layer",
+  });
+  for (const { sku } of steps) await sampleCart.setQuantity(sku.id, 1);
+  const order = await sampleOrders.find(await sampleOrders.place());
+  expect(order).toMatchObject({
+    total: 131000,
+    shippingFee: 0,
+    status: "sample",
+    payment: null,
+    shipment: null,
+  });
+  expect(order.items.map((item) => item.skuId).sort()).toEqual(
+    steps.map((step) => step.sku.id).sort(),
+  );
+});

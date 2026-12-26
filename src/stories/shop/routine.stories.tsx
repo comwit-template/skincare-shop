@@ -16,7 +16,7 @@ const first = sampleData.products.find(
 const other = { ...first, id: "routine-other", name: "바꿔 볼 상품" };
 const products = [...sampleStore.products, other];
 const meta = {
-  title: "쇼핑몰/내 순서 만들기",
+  title: "쇼핑몰/루틴 만들기",
   parameters: {
     nextjs: { navigation: { pathname: "/routine", query: { steps: "4" } } },
     apiMock: { data: sampleStore },

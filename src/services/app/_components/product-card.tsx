@@ -18,7 +18,13 @@ export function ProductCard({
   dip?: boolean;
 }) {
   const [image, second] = product.images;
-  const soldOut = product.skus.every((sku) => !sku.active || !sku.available);
+  const active = product.skus.filter((sku) => sku.active);
+  const showSizes =
+    active.length > 0 &&
+    active.length <= 2 &&
+    active.every(
+      (sku) => sku.options.length === 1 && sku.options[0].name === "용량",
+    );
   return (
     <Link href={`/products/${product.id}`} className="sr-card">
       {dip ? (
@@ -49,14 +55,18 @@ export function ProductCard({
         </span>
       )}
       <ProductName product={product} />
-      <span className="sr-card-price">
-        {product.skus[0]?.priceLabel ?? product.priceLabel}
-        {soldOut ? (
-          <small>품절</small>
-        ) : (
-          <small>{product.skus[0]?.options[0]?.value}</small>
-        )}
-      </span>
+      {showSizes ? (
+        active.map((sku) => (
+          <span className="sr-card-price" key={sku.id}>
+            <small>{sku.optionLabel}</small>
+            {sku.available ? sku.priceLabel : "품절"}
+          </span>
+        ))
+      ) : (
+        <span className="sr-card-price">
+          {active.some((sku) => sku.available) ? product.priceLabel : "품절"}
+        </span>
+      )}
     </Link>
   );
 }
